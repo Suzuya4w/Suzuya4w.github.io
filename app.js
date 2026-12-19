@@ -2,9 +2,14 @@
   "use strict";
 
   const GITHUB_USER = "Suzuya4w";
-  const CACHE_KEY = "suzu_gh_telemetry_v3";
+  const CACHE_KEY = "suzu_gh_telemetry_v4";
   const CACHE_TTL_MS = 5 * 60 * 1000;
-  const BOOT_SEEN_KEY = "suzu_boot_seen_v4";
+  const BOOT_SEEN_KEY = "suzu_boot_seen_v5";
+
+  // Repos to hide from auto-rendered cards & telemetry (lowercase names)
+  const HIDDEN_REPOS = new Set([
+    `${GITHUB_USER.toLowerCase()}.github.io`,
+  ]);
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -36,9 +41,11 @@
 
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function revealHeroTitle() {
-    if (!heroTitleEl) return;
-    heroTitleEl.classList.add("is-entered");
+  function playHeroTitleEntrance() {
+    if (!heroTitleEl || reducedMotionQuery.matches) return;
+    heroTitleEl.classList.remove("is-entering");
+    void heroTitleEl.offsetWidth;
+    heroTitleEl.classList.add("is-entering");
   }
 
   function triggerTextFlicker(el) {
@@ -67,12 +74,11 @@
     if (immediate) {
       bootScreen.classList.add("is-hidden");
       bootScreen.classList.remove("is-opening");
-      revealHeroTitle();
       return;
     }
 
     bootScreen.classList.add("is-opening");
-    setTimeout(() => revealHeroTitle(), 180);
+    setTimeout(() => playHeroTitleEntrance(), 160);
     bootFinishTimer = setTimeout(() => {
       bootScreen.classList.add("is-hidden");
       bootScreen.classList.remove("is-opening");
@@ -101,11 +107,10 @@
 
     cancelAnimationFrame(bootRaf);
     clearTimeout(bootFinishTimer);
-    if (heroTitleEl) heroTitleEl.classList.remove("is-entered");
     bootScreen.classList.remove("is-hidden", "is-opening");
     resetBootChars();
 
-    const durationMs = 1450;
+    const durationMs = 1350;
     const startTime = performance.now();
     let didBootFlicker = false;
 
@@ -117,7 +122,7 @@
       if (bootPercent) bootPercent.textContent = `${String(pct).padStart(3, "0")}%`;
       if (bootBarFill) bootBarFill.style.width = `${pct}%`;
 
-      if (!didBootFlicker && pct >= 82) {
+      if (!didBootFlicker && pct >= 86) {
         didBootFlicker = true;
         triggerTextFlicker(bootWordmark);
       }
@@ -125,7 +130,7 @@
       if (t < 1) {
         bootRaf = requestAnimationFrame(tick);
       } else {
-        bootFinishTimer = setTimeout(() => finishBoot(false), 180);
+        bootFinishTimer = setTimeout(() => finishBoot(false), 200);
       }
     }
 
@@ -633,7 +638,6 @@
   const PINNED_STATIC_REPOS = new Set([
     "suzudownloader",
     "suzu-save-editor",
-    `${GITHUB_USER.toLowerCase()}.github.io`,
   ]);
 
   function formatRepoDisplayTitle(repoName) {
@@ -777,10 +781,15 @@
     const latestTagEl = $("#hud-latest-tag");
 
     if (Array.isArray(repos) && repos.length > 0) {
-      if (repoCountEl) repoCountEl.textContent = String(repos.length).padStart(2, "0");
-      if (syncStatus) syncStatus.textContent = `LIVE · ${repos.length} REPOS`;
+      // Only original (non-fork), non-archived, non-hidden repos
+      const ownRepos = repos.filter(
+        (r) => !r.fork && !r.archived && !HIDDEN_REPOS.has(r.name.toLowerCase())
+      );
 
-      const byName = new Map(repos.map((r) => [r.name.toLowerCase(), r]));
+      if (repoCountEl) repoCountEl.textContent = String(ownRepos.length).padStart(2, "0");
+      if (syncStatus) syncStatus.textContent = `LIVE · ${ownRepos.length} ORIGINAL REPOS`;
+
+      const byName = new Map(ownRepos.map((r) => [r.name.toLowerCase(), r]));
 
       const dlRepo = byName.get("suzudownloader");
       if (dlRepo) {
@@ -800,12 +809,12 @@
         if (updEl && seRepo.pushed_at) updEl.textContent = formatDateIso(seRepo.pushed_at);
       }
 
-      // Auto-render Bento cards for any additional public repos on GitHub
+      // Auto-render Bento cards for any additional original (non-fork) public repos on GitHub
       const bentoContainer = $("#bento-projects");
       if (bentoContainer) {
         $$(".dynamic-repo-card", bentoContainer).forEach((el) => el.remove());
-        const extraRepos = repos.filter(
-          (r) => !PINNED_STATIC_REPOS.has(r.name.toLowerCase()) && !r.archived
+        const extraRepos = ownRepos.filter(
+          (r) => !PINNED_STATIC_REPOS.has(r.name.toLowerCase())
         );
         extraRepos.forEach((repo, idx) => {
           const isLoneTrailing = extraRepos.length % 2 === 1 && idx === extraRepos.length - 1;
@@ -816,9 +825,9 @@
       }
 
       const tbody = $("#repo-table-body");
-      if (tbody) {
+      if (tbody && ownRepos.length > 0) {
         tbody.innerHTML = "";
-        repos.forEach((repo, idx) => {
+        ownRepos.forEach((repo, idx) => {
           const tr = document.createElement("tr");
 
           const tdIdx = document.createElement("td");

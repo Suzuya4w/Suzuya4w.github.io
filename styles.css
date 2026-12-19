@@ -223,32 +223,32 @@ kbd {
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 340;
-  stroke-dashoffset: 340;
+  stroke-dasharray: 560;
+  stroke-dashoffset: 560;
   paint-order: stroke fill;
   animation:
-    outlineDraw 0.72s var(--ease-spring) forwards,
-    outlineSettleWhite 0.42s var(--ease-fluid) forwards;
+    outlineDraw 0.68s var(--ease-spring) forwards,
+    outlineSettleWhite 0.36s var(--ease-fluid) forwards;
   animation-delay:
-    calc(var(--i) * 70ms),
-    calc(var(--i) * 70ms + 520ms);
+    calc(var(--i) * 55ms),
+    calc(var(--i) * 55ms + 460ms);
 }
 
 .boot-letter-svg.is-acid .boot-outline-text {
   fill: rgba(198, 255, 0, 0);
   stroke: var(--acid);
   animation:
-    outlineDraw 0.72s var(--ease-spring) forwards,
-    outlineSettleAcid 0.42s var(--ease-fluid) forwards;
+    outlineDraw 0.68s var(--ease-spring) forwards,
+    outlineSettleAcid 0.36s var(--ease-fluid) forwards;
   animation-delay:
-    calc(var(--i) * 70ms),
-    calc(var(--i) * 70ms + 520ms);
+    calc(var(--i) * 55ms),
+    calc(var(--i) * 55ms + 460ms);
 }
 
 @keyframes outlineDraw {
   0% {
-    stroke-dashoffset: 340;
-    opacity: 0.2;
+    stroke-dashoffset: 560;
+    opacity: 0.25;
   }
   18% {
     opacity: 1;
@@ -669,56 +669,53 @@ kbd {
 
 .hero-line {
   display: inline-block;
-  transform: translateY(105%);
-  opacity: 0;
-  transition: transform 0.9s var(--ease-spring), opacity 0.75s var(--ease-fluid);
-}
-
-.hero-title.is-entered .hero-line {
   transform: translateY(0);
   opacity: 1;
 }
 
-.hero-title.is-entered .hero-line-mask:nth-child(2) .hero-line {
-  transition-delay: 110ms;
+.hero-title.is-entering .hero-line {
+  animation: heroWordRise 0.85s var(--ease-spring) both;
+}
+
+.hero-title.is-entering .hero-line-mask:nth-child(2) .hero-line {
+  animation-delay: 110ms;
+}
+
+@keyframes heroWordRise {
+  0% {
+    opacity: 0;
+    transform: translateY(88%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .hero-line-primary {
-  background: linear-gradient(
-    110deg,
-    #F2F3EE 0%,
-    #F2F3EE 42%,
-    #FFFFFF 50%,
-    #D9FF5A 53%,
-    #F2F3EE 60%,
-    #F2F3EE 100%
-  );
-  background-size: 240% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: heroSheen 8s var(--ease-fluid) infinite;
+  color: var(--fg-primary);
+  animation: heroSubtleGlow 6s ease-in-out infinite;
 }
 
-@keyframes heroSheen {
-  0%, 72% {
-    background-position: 100% 0;
+@keyframes heroSubtleGlow {
+  0%, 100% {
+    text-shadow: 0 0 0 rgba(198, 255, 0, 0);
   }
-  100% {
-    background-position: -100% 0;
+  50% {
+    text-shadow: 0 0 28px rgba(198, 255, 0, 0.14);
   }
 }
 
 .hero-title-dim {
-  color: rgba(242, 243, 238, 0.34);
+  color: rgba(242, 243, 238, 0.36);
   -webkit-text-stroke: 1px rgba(242, 243, 238, 0.14);
-  transition: color 0.5s var(--ease-fluid), -webkit-text-stroke-color 0.5s var(--ease-fluid);
+  transition: color 0.45s var(--ease-fluid), -webkit-text-stroke-color 0.45s var(--ease-fluid), transform 0.45s var(--ease-spring);
 }
 
 .hero-title:hover .hero-title-dim {
-  color: rgba(242, 243, 238, 0.58);
-  -webkit-text-stroke-color: rgba(198, 255, 0, 0.32);
+  color: rgba(242, 243, 238, 0.62);
+  -webkit-text-stroke-color: rgba(198, 255, 0, 0.35);
+  transform: translateX(4px);
 }
 
 .acid-dot {
