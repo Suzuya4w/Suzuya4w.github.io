@@ -3,9 +3,9 @@
 Personal Industrial Blueprint project archive for **Suzuya4w** (`SuzuDownloader` & `suzu-save-editor`), built with zero external build tools (pure HTML5, CSS Grid, and ES6 JavaScript).
 
 ## Features
-- **Industrial Blueprint UI:** Monochrome tactical dark substrate (`#0A0B0D`) + Acid/Lime (`#C6FF00`) accents, strict 90-degree geometry, 1px hairline grid architecture, and optional CRT scanlines.
-- **Interactive 3D Blueprint Viewport:** Zero-dependency HTML5 Canvas 3D wireframe engine with smooth cursor-following rotation/parallax, click-and-drag orbit, touch support, and 3 switchable schematic models (`CUBE_CORE`, `RADAR_OCTA`, `TORUS_ARRAY`).
-- **Custom Game-Style Boot Sequence:** Tactical percentage counter, live diagnostic log, mechanical shutter-split reveal, `ESC` skip, `sessionStorage` repeat-visit bypass, and `REBOOT` replay trigger.
+- **Ethereal Dark Studio + Acid/Lime UI:** Deep OLED dark surface (`#060709`) with diffused ambient glow, Double-Bezel machined cards, floating Fluid Island navbar, asymmetrical Bento layout, and `Archivo Black` + `Plus Jakarta Sans` + `JetBrains Mono` typography.
+- **Interactive 3D Viewport:** Zero-dependency HTML5 Canvas 3D wireframe engine with smooth cursor-following rotation/parallax, click-and-drag orbit, touch support, and 3 switchable models (`Cube Core`, `Radar Octa`, `Torus Array`).
+- **Cinematic Game-Studio Preloader:** Smooth percentage counter, diagnostic status text, fluid scale-fade lift reveal, `ESC` skip, `sessionStorage` repeat-visit bypass, and instant replay trigger in the navbar.
 - **Live GitHub Telemetry:** Automatically syncs repository stats and latest `SuzuDownloader` APK release via the public GitHub REST API while keeping full static HTML fallback for Googlebot indexing.
 - **Command Palette (`Ctrl+K`):** Keyboard-driven quick launcher for repos, releases, 3D model switching, and display toggles.
 

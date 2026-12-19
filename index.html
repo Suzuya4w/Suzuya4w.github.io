@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SUZUYA4W // Industrial Blueprint Archive — Suzu Downloader &amp; Suzu Save Editor</title>
+  <title>Suzuya4w — Personal Engineering Archive · Suzu Downloader &amp; Suzu Save Editor</title>
   <meta name="description" content="Official project archive of Suzuya4w: Suzu Downloader (open-source Android media downloader &amp; smart music hub) and Suzu Save Editor (RPG &amp; Visual Novel save editor for high-level language games)." />
   <meta name="keywords" content="Suzuya4w, Suzu Downloader, SuzuDownloader, Suzu Save Editor, suzu-save-editor, Android downloader, RPG save editor, Visual Novel save editor, open source" />
   <meta name="author" content="Suzuya4w" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0A0B0D" />
+  <meta name="theme-color" content="#060709" />
   <!-- Paste Google Search Console verification meta tag below when ready:
   <meta name="google-site-verification" content="YOUR_VERIFICATION_TOKEN" />
   -->
@@ -18,13 +18,13 @@
   <!-- OpenGraph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://suzuya4w.github.io/" />
-  <meta property="og:title" content="SUZUYA4W // Technical Project Archive" />
-  <meta property="og:description" content="Personal engineering builds by Suzuya4w — Suzu Downloader (Android) and Suzu Save Editor (RPG &amp; Visual Novel)." />
+  <meta property="og:title" content="Suzuya4w — Personal Engineering Archive" />
+  <meta property="og:description" content="Personal open-source builds by Suzuya4w — Suzu Downloader (Android) and Suzu Save Editor (RPG &amp; Visual Novel)." />
 
-  <!-- Fonts: Archivo Black (Macro Display) + JetBrains Mono (Tactical Telemetry) -->
+  <!-- Fonts: Archivo Black (Display) + Plus Jakarta Sans (Body) + JetBrains Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 
@@ -62,206 +62,209 @@
   }
   </script>
 </head>
-<body class="scanlines-on">
-  <!-- Analog Surface Overlays (Zero Pointer Interception) -->
-  <div class="crt-scanlines" aria-hidden="true"></div>
+<body>
+  <!-- Fixed Ambient Atmospheric Background (Zero Scroll Repaint) -->
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="orb orb-acid"></div>
+    <div class="orb orb-steel"></div>
+  </div>
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- =========================================================
-       GAME-STYLE TACTICAL BOOT PRELOADER (SHUTTER-SPLIT REVEAL)
+       GAME-STUDIO CINEMATIC PRELOADER
        ========================================================= -->
-  <div id="boot-screen" class="boot-screen" role="status" aria-live="polite" aria-label="System boot sequence">
-    <div class="boot-shutter boot-shutter-top"></div>
-    <div class="boot-shutter boot-shutter-bottom"></div>
+  <div id="boot-screen" class="boot-screen" role="status" aria-live="polite" aria-label="Loading Suzuya4w Archive">
+    <div class="boot-backdrop"></div>
 
-    <div class="boot-core">
-      <div class="boot-header">
-        <span class="mono-tag">[ SYS.BOOT // SUZUYA4W_ARCHIVE ]</span>
-        <span class="mono-tag">BUILD 2026.12</span>
-      </div>
-
-      <div class="boot-center">
-        <div class="boot-reticle" aria-hidden="true">
-          <svg viewBox="0 0 120 120" class="boot-svg">
-            <rect x="14" y="14" width="92" height="92" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
-            <polygon points="60,8 112,60 60,112 8,60" fill="none" stroke="#C6FF00" stroke-width="1.5" class="boot-diamond" />
-            <line x1="60" y1="0" x2="60" y2="20" stroke="#C6FF00" stroke-width="1.5" />
-            <line x1="60" y1="100" x2="60" y2="120" stroke="#C6FF00" stroke-width="1.5" />
-            <line x1="0" y1="60" x2="20" y2="60" stroke="#C6FF00" stroke-width="1.5" />
-            <line x1="100" y1="60" x2="120" y2="60" stroke="#C6FF00" stroke-width="1.5" />
-            <rect x="55" y="55" width="10" height="10" fill="#C6FF00" />
-          </svg>
+    <div class="bezel-shell boot-shell">
+      <div class="bezel-core boot-core">
+        <div class="boot-top">
+          <span class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            SUZUYA4W // INITIALIZING
+          </span>
+          <span class="mono-meta">BUILD 2026.12</span>
         </div>
 
-        <div class="boot-counter-wrap">
-          <output id="boot-percent" class="boot-percent">000%</output>
-          <span class="boot-sublabel">INITIALIZING BLUEPRINT VIEWPORT</span>
-        </div>
-      </div>
+        <div class="boot-stage">
+          <div class="boot-emblem" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="boot-svg">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 5" />
+              <polygon points="60,12 108,60 60,108 12,60" fill="none" stroke="#C6FF00" stroke-width="1.5" class="boot-diamond" />
+              <circle cx="60" cy="60" r="18" fill="none" stroke="rgba(198,255,0,0.45)" stroke-width="1" />
+              <circle cx="60" cy="60" r="4.5" fill="#C6FF00" />
+            </svg>
+          </div>
 
-      <div class="boot-bar-track" aria-hidden="true">
-        <div id="boot-bar-fill" class="boot-bar-fill"></div>
-      </div>
-
-      <div class="boot-footer">
-        <div id="boot-log" class="boot-log">
-          <samp>&gt; STANDBY...</samp>
+          <div class="boot-readout">
+            <output id="boot-percent" class="boot-percent">000%</output>
+            <span class="mono-meta">CALIBRATING 3D VIEWPORT</span>
+          </div>
         </div>
-        <button id="boot-skip-btn" type="button" class="btn-tactical btn-ghost">
-          SKIP <kbd>ESC</kbd>
-        </button>
+
+        <div class="boot-progress-track" aria-hidden="true">
+          <div id="boot-bar-fill" class="boot-progress-fill"></div>
+        </div>
+
+        <div class="boot-bottom">
+          <div id="boot-log" class="boot-log">
+            <samp>Standing by…</samp>
+          </div>
+          <button id="boot-skip-btn" type="button" class="pill-btn pill-subtle pill-sm">
+            Skip <kbd>ESC</kbd>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       MAIN BLUEPRINT SHELL (RIGID 1PX GRID ARCHITECTURE)
+       FLOATING FLUID ISLAND NAVIGATION
        ========================================================= -->
-  <div id="app-shell" class="blueprint-shell">
+  <header class="island-nav-wrap">
+    <nav class="island-nav" aria-label="Primary Navigation">
+      <a href="#top" class="island-brand">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="brand-wordmark">SUZUYA4W</span>
+      </a>
 
-    <!-- TOP TELEMETRY BAR -->
-    <header class="top-bar grid-band">
-      <div class="cell brand-cell">
-        <span class="crosshair ch-tl" aria-hidden="true">+</span>
-        <span class="status-led" aria-hidden="true"></span>
-        <a href="#top" class="brand-id">SUZUYA4W<span class="accent-text">®</span></a>
-        <span class="divider-slash">///</span>
-        <span class="mono-muted">PERSONAL LAB ARCHIVE</span>
+      <div class="island-links">
+        <a href="#projects" class="island-link">Projects</a>
+        <a href="#principles" class="island-link">Craft</a>
+        <a href="#telemetry" class="island-link">Archive</a>
       </div>
 
-      <nav class="cell nav-cell" aria-label="Primary Navigation">
-        <a href="#projects" class="nav-link">[01] PROJECTS</a>
-        <a href="#specs" class="nav-link">[02] ARCHITECTURE</a>
-        <a href="#repos" class="nav-link">[03] TELEMETRY</a>
-        <a href="https://github.com/Suzuya4w" target="_blank" rel="noopener noreferrer" class="nav-link nav-ext">GITHUB &nearr;</a>
-      </nav>
-
-      <div class="cell actions-cell">
-        <button id="cmd-open-btn" type="button" class="btn-tactical btn-compact" title="Open Command Palette (Ctrl+K)">
-          CMD <kbd>CTRL+K</kbd>
+      <div class="island-actions">
+        <button id="replay-boot-btn" type="button" class="island-icon-btn" title="Replay Intro Sequence" aria-label="Replay Intro Sequence">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
         </button>
-        <button id="replay-boot-btn" type="button" class="btn-tactical btn-compact btn-ghost" title="Replay Boot Sequence">
-          REBOOT
-        </button>
-        <button id="scanline-toggle-btn" type="button" class="btn-tactical btn-compact btn-ghost" aria-pressed="true" title="Toggle CRT Scanlines">
-          CRT:ON
+        <button id="cmd-open-btn" type="button" class="island-cmd-btn" title="Open Command Palette (Ctrl+K)">
+          <span>Menu</span>
+          <kbd>⌘K</kbd>
         </button>
       </div>
-    </header>
+    </nav>
+  </header>
 
-    <!-- HERO SECTION: MACRO TYPOGRAPHY + LIVE 3D BLUEPRINT VIEWPORT -->
-    <main id="top">
-      <section class="hero-grid grid-band" aria-label="Hero Blueprint">
-        <!-- Left Compartment: Macro Typography & Dossier Intro -->
-        <div class="cell hero-copy-cell">
-          <span class="crosshair ch-tl" aria-hidden="true">+</span>
-          <span class="crosshair ch-bl" aria-hidden="true">+</span>
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= -->
+  <main id="top" class="page-wrap">
 
-          <div class="meta-strip">
-            <span class="tag-acid">SYS.STATUS // OPERATIONAL</span>
-            <span class="mono-muted">DOC_NO: SZ-BP-001</span>
-            <span class="mono-muted">CLASS: OPEN-SOURCE</span>
-          </div>
-
-          <h1 class="hero-title">
-            <span class="title-line">SUZU</span>
-            <span class="title-line title-outline">SYSTEMS<span class="accent-text">.</span></span>
-          </h1>
-
-          <p class="hero-lead">
-            Independent personal engineering archive by <strong>Suzuya4w</strong> — crafting zero-bloat
-            Android native tools, media engines, and RPG / Visual Novel save utilities built purely for utility and technical craft.
-          </p>
-
-          <div class="hero-cta-row">
-            <a href="https://github.com/Suzuya4w/SuzuDownloader" target="_blank" rel="noopener noreferrer" class="btn-tactical btn-acid">
-              &gt;&gt;&gt; SUZU DOWNLOADER
-            </a>
-            <a href="https://github.com/Suzuya4w/suzu-save-editor" target="_blank" rel="noopener noreferrer" class="btn-tactical">
-              &gt;&gt;&gt; SUZU SAVE EDITOR
-            </a>
-          </div>
-
-          <dl class="hero-telemetry-grid">
-            <div class="tele-item">
-              <dt>OPERATOR</dt>
-              <dd><data value="Suzuya4w">SUZUYA4W</data></dd>
-            </div>
-            <div class="tele-item">
-              <dt>CURSOR COORD</dt>
-              <dd><output id="hud-cursor">X:0000 Y:0000</output></dd>
-            </div>
-            <div class="tele-item">
-              <dt>PUBLIC REPOS</dt>
-              <dd><output id="hud-repo-count">02+</output></dd>
-            </div>
-            <div class="tele-item">
-              <dt>LATEST APK</dt>
-              <dd><output id="hud-latest-tag">SYNCING…</output></dd>
-            </div>
-          </dl>
+    <!-- HERO: EDITORIAL SPLIT + INTERACTIVE 3D DOUBLE-BEZEL VIEWPORT -->
+    <section class="hero-section" aria-label="Hero">
+      <div class="hero-copy reveal-item">
+        <div class="hero-eyebrow-row">
+          <span class="eyebrow-pill eyebrow-acid">
+            <span class="pulse-dot pulse-dark" aria-hidden="true"></span>
+            PERSONAL LAB · OPEN SOURCE
+          </span>
+          <span class="eyebrow-pill">
+            <output id="hud-latest-tag">SYNCING RELEASE…</output>
+          </span>
         </div>
 
-        <!-- Right Compartment: Interactive 3D CAD Wireframe Engine -->
-        <div class="cell viewport-cell" id="viewport-container">
-          <span class="crosshair ch-tr" aria-hidden="true">+</span>
-          <span class="crosshair ch-br" aria-hidden="true">+</span>
+        <h1 class="hero-title">
+          <span>SUZU</span>
+          <span class="hero-title-dim">SYSTEMS<span class="acid-dot">.</span></span>
+        </h1>
 
+        <p class="hero-lead">
+          Personal software lab by <strong>Suzuya4w</strong> — focused on sleek, zero-bloat
+          Android native tools, media engines, and RPG / Visual Novel save editors built purely for craft and daily utility.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="https://github.com/Suzuya4w/SuzuDownloader" target="_blank" rel="noopener noreferrer" class="pill-btn pill-acid">
+            <span class="pill-label">Suzu Downloader</span>
+            <span class="pill-icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </span>
+          </a>
+
+          <a href="https://github.com/Suzuya4w/suzu-save-editor" target="_blank" rel="noopener noreferrer" class="pill-btn pill-glass">
+            <span class="pill-label">Suzu Save Editor</span>
+            <span class="pill-icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <dl class="hero-metrics">
+          <div class="metric-pill">
+            <dt>OPERATOR</dt>
+            <dd><data value="Suzuya4w">Suzuya4w</data></dd>
+          </div>
+          <div class="metric-pill">
+            <dt>REPOS</dt>
+            <dd><output id="hud-repo-count">02+</output></dd>
+          </div>
+          <div class="metric-pill">
+            <dt>CURSOR</dt>
+            <dd><output id="hud-cursor">0000, 0000</output></dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Right Side: Machined Double-Bezel 3D Interactive Viewport -->
+      <div class="bezel-shell viewport-shell reveal-item" id="viewport-container">
+        <div class="bezel-core viewport-core">
           <div class="viewport-hud-top">
-            <div class="vp-label">
-              <span class="mono-tag">[ 3D CAD VIEWPORT // INTERACTIVE ]</span>
-              <span class="mono-muted">MOVE CURSOR OR DRAG TO ORBIT</span>
+            <div class="vp-meta">
+              <span class="eyebrow-pill">INTERACTIVE 3D</span>
+              <span class="mono-meta">Move cursor or drag to orbit</span>
             </div>
-            <div class="vp-readout">
-              <output id="hud-angles">YAW +00.0° // PITCH +00.0°</output>
-              <output id="hud-fps">60 FPS</output>
+            <div class="vp-telemetry">
+              <output id="hud-angles">000.0° · +00.0°</output>
+              <output id="hud-fps" class="fps-badge">60 FPS</output>
             </div>
           </div>
 
-          <canvas id="blueprint-canvas" class="blueprint-canvas" aria-label="Interactive 3D tactical wireframe blueprint"></canvas>
+          <canvas id="blueprint-canvas" class="blueprint-canvas" aria-label="Interactive 3D wireframe sculpture"></canvas>
 
           <div class="viewport-hud-bottom">
-            <div class="model-switcher" role="group" aria-label="3D Schematic Model">
-              <button type="button" class="model-btn is-active" data-model="cube">[01] CUBE_CORE</button>
-              <button type="button" class="model-btn" data-model="octa">[02] RADAR_OCTA</button>
-              <button type="button" class="model-btn" data-model="torus">[03] TORUS_ARRAY</button>
+            <div class="model-switcher" role="group" aria-label="3D Object Model">
+              <button type="button" class="model-chip is-active" data-model="cube">Cube Core</button>
+              <button type="button" class="model-chip" data-model="octa">Radar Octa</button>
+              <button type="button" class="model-chip" data-model="torus">Torus Array</button>
             </div>
-            <span class="mono-muted vp-hint">SCALE: 1:1 // ORTHO+PERSP</span>
+            <span class="mono-meta vp-hint">60FPS CANVAS</span>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- HAZARD STRIPE STRUCTURAL SEPARATOR -->
-      <div class="hazard-divider" aria-hidden="true">
-        <div class="hazard-stripe"></div>
-        <span class="hazard-caption">/// ACTIVE DEPLOYMENT UNITS // VERIFIED REPOSITORY SCHEMATICS ///</span>
-        <div class="hazard-stripe"></div>
+    <!-- SECTION 01: FEATURED PROJECTS (ASYMMETRICAL BENTO + DOUBLE-BEZEL) -->
+    <section id="projects" class="content-section" aria-labelledby="projects-heading">
+      <div class="section-head reveal-item">
+        <span class="eyebrow-pill">01 · DEPLOYED BUILDS</span>
+        <div class="section-head-row">
+          <h2 id="projects-heading" class="section-title">FEATURED PROJECTS</h2>
+          <p class="section-sub">Live GitHub metadata synced automatically with full offline static fallback.</p>
+        </div>
       </div>
 
-      <!-- SECTION 01: FEATURED PROJECTS (TACTICAL DOSSIER CARDS) -->
-      <section id="projects" class="section-block" aria-labelledby="projects-heading">
-        <div class="section-header grid-band">
-          <div class="cell sh-left">
-            <span class="mono-tag">[ SECTION 01 ]</span>
-            <h2 id="projects-heading" class="section-title">DEPLOYED UNITS</h2>
-          </div>
-          <div class="cell sh-right">
-            <span class="mono-muted">LIVE METADATA SYNCED VIA GITHUB REST API V3 // STATIC FALLBACK ENABLED</span>
-            <div class="barcode" aria-hidden="true"></div>
-          </div>
-        </div>
+      <div class="bento-projects">
+        <!-- BENTO CARD 01 (WIDER: 7 COLS) -->
+        <article class="bezel-shell bento-span-7 tilt-card reveal-item" data-repo="SuzuDownloader">
+          <div class="bezel-core project-core">
+            <div class="card-spotlight" aria-hidden="true"></div>
 
-        <div class="projects-grid grid-band">
-          <!-- UNIT 01: SUZU DOWNLOADER -->
-          <article class="cell project-card tilt-card" data-repo="SuzuDownloader">
-            <span class="crosshair ch-tl" aria-hidden="true">+</span>
-            <div class="card-top-bar">
-              <span class="unit-code">UNIT // 01</span>
-              <span class="tag-acid" data-field="status">ANDROID NATIVE</span>
-              <span class="mono-muted" data-field="stars">★ --</span>
+            <div class="card-top">
+              <span class="eyebrow-pill eyebrow-acid">UNIT 01 · ANDROID NATIVE</span>
+              <span class="mono-meta" data-field="stars">★ --</span>
             </div>
 
-            <div class="card-header-block">
+            <div class="card-title-group">
               <h3 class="project-name">SUZU DOWNLOADER</h3>
               <p class="project-slug">github.com/Suzuya4w/SuzuDownloader</p>
             </div>
@@ -271,236 +274,264 @@
               Smart Music Radio hub, Motion Photo studio, Rust Brave Adblock browser, and LAN PC Cast companion.
             </p>
 
-            <dl class="spec-table">
-              <div class="spec-row">
-                <dt>STACK</dt>
-                <dd>KOTLIN · COMPOSE · RUST JNI · C JNI · PYTHON</dd>
+            <dl class="spec-grid">
+              <div class="spec-cell">
+                <dt>TECH STACK</dt>
+                <dd>Kotlin · Compose · Rust JNI · C JNI · Python</dd>
               </div>
-              <div class="spec-row">
-                <dt>TARGET</dt>
-                <dd>ANDROID 8.0+ (ARM64-V8A / X86_64)</dd>
-              </div>
-              <div class="spec-row">
+              <div class="spec-cell">
                 <dt>LATEST RELEASE</dt>
-                <dd><output id="suzu-dl-release">GITHUB RELEASES</output></dd>
+                <dd><output id="suzu-dl-release">GitHub Releases</output></dd>
               </div>
-              <div class="spec-row">
+              <div class="spec-cell">
+                <dt>TARGET</dt>
+                <dd>Android 8.0+ (arm64-v8a / x86_64)</dd>
+              </div>
+              <div class="spec-cell">
                 <dt>LICENSE</dt>
-                <dd>GPL-3.0 // ZERO TRACKING</dd>
+                <dd>GPL-3.0 · Zero Ads &amp; Zero Tracking</dd>
               </div>
             </dl>
 
-            <ul class="capability-chips">
-              <li>14+ PLATFORMS</li>
-              <li>SMART MUSIC RADIO</li>
-              <li>MOTION PHOTO</li>
-              <li>RUST ADBLOCK</li>
-              <li>PC CAST RELAY</li>
-              <li>ALL-FILES AUTO-RESTORE</li>
+            <ul class="tag-cloud">
+              <li>14+ Platforms</li>
+              <li>Smart Music Radio</li>
+              <li>Motion Photo Loop</li>
+              <li>Rust Adblock</li>
+              <li>PC Cast Relay</li>
+              <li>All-Files Auto-Restore</li>
             </ul>
 
             <div class="card-actions">
-              <a href="https://github.com/Suzuya4w/SuzuDownloader" target="_blank" rel="noopener noreferrer" class="btn-tactical btn-acid">
-                OPEN REPOSITORY &nearr;
+              <a href="https://github.com/Suzuya4w/SuzuDownloader" target="_blank" rel="noopener noreferrer" class="pill-btn pill-acid pill-sm">
+                <span class="pill-label">Repository</span>
+                <span class="pill-icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </span>
               </a>
-              <a id="suzu-dl-apk-btn" href="https://github.com/Suzuya4w/SuzuDownloader/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-tactical">
-                LATEST RELEASE &darr;
+              <a id="suzu-dl-apk-btn" href="https://github.com/Suzuya4w/SuzuDownloader/releases/latest" target="_blank" rel="noopener noreferrer" class="pill-btn pill-glass pill-sm">
+                <span class="pill-label">Latest Release</span>
+                <span class="pill-icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14" />
+                    <path d="m19 12-7 7-7-7" />
+                  </svg>
+                </span>
               </a>
-              <button type="button" class="btn-tactical btn-ghost copy-btn" data-copy="https://github.com/Suzuya4w/SuzuDownloader">
-                COPY URL
+              <button type="button" class="pill-btn pill-subtle pill-sm copy-btn" data-copy="https://github.com/Suzuya4w/SuzuDownloader">
+                Copy URL
               </button>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <!-- UNIT 02: SUZU SAVE EDITOR -->
-          <article class="cell project-card tilt-card" data-repo="suzu-save-editor">
-            <span class="crosshair ch-tr" aria-hidden="true">+</span>
-            <div class="card-top-bar">
-              <span class="unit-code">UNIT // 02</span>
-              <span class="tag-outline" data-field="status">GAME UTILITY</span>
-              <span class="mono-muted" data-field="stars">★ --</span>
+        <!-- BENTO CARD 02 (FOCUSED: 5 COLS) -->
+        <article class="bezel-shell bento-span-5 tilt-card reveal-item" data-repo="suzu-save-editor">
+          <div class="bezel-core project-core">
+            <div class="card-spotlight" aria-hidden="true"></div>
+
+            <div class="card-top">
+              <span class="eyebrow-pill">UNIT 02 · GAME UTILITY</span>
+              <span class="mono-meta" data-field="stars">★ --</span>
             </div>
 
-            <div class="card-header-block">
+            <div class="card-title-group">
               <h3 class="project-name">SUZU SAVE EDITOR</h3>
               <p class="project-slug">github.com/Suzuya4w/suzu-save-editor</p>
             </div>
 
             <p class="project-desc">
-              Dedicated save file inspection and modification tool focused on RPG games and Visual Novel titles
-              powered by high-level programming languages — built for clean structured state editing without external bloat.
+              Dedicated save file inspector and editor built for RPG games and Visual Novel titles
+              running on high-level programming languages — clean structured state editing without external clutter.
             </p>
 
-            <dl class="spec-table">
-              <div class="spec-row">
+            <dl class="spec-grid spec-grid-1">
+              <div class="spec-cell">
                 <dt>FOCUS DOMAIN</dt>
-                <dd>RPG GAMES &amp; VISUAL NOVELS</dd>
+                <dd>RPG Games &amp; Visual Novels</dd>
               </div>
-              <div class="spec-row">
+              <div class="spec-cell">
                 <dt>ENGINE SCOPE</dt>
-                <dd>HIGH-LEVEL LANGUAGE SAVE FORMATS</dd>
+                <dd>High-Level Language Save Formats</dd>
               </div>
-              <div class="spec-row">
-                <dt>PRIMARY LANG</dt>
-                <dd><output id="suzu-se-lang">OPEN SOURCE</output></dd>
+              <div class="spec-cell">
+                <dt>PRIMARY LANGUAGE</dt>
+                <dd><output id="suzu-se-lang">Open Source</output></dd>
               </div>
-              <div class="spec-row">
+              <div class="spec-cell">
                 <dt>LAST UPDATE</dt>
-                <dd><output id="suzu-se-updated">ACTIVE ARCHIVE</output></dd>
+                <dd><output id="suzu-se-updated">Active Archive</output></dd>
               </div>
             </dl>
 
-            <ul class="capability-chips">
-              <li>RPG STATE EDIT</li>
-              <li>VISUAL NOVEL FLAGS</li>
-              <li>HIGH-LEVEL FORMATS</li>
-              <li>STRUCTURED PARSING</li>
-              <li>PERSONAL LAB BUILD</li>
+            <ul class="tag-cloud">
+              <li>RPG State Edit</li>
+              <li>Visual Novel Flags</li>
+              <li>High-Level Formats</li>
+              <li>Structured Parsing</li>
             </ul>
 
             <div class="card-actions">
-              <a href="https://github.com/Suzuya4w/suzu-save-editor" target="_blank" rel="noopener noreferrer" class="btn-tactical btn-acid">
-                OPEN REPOSITORY &nearr;
+              <a href="https://github.com/Suzuya4w/suzu-save-editor" target="_blank" rel="noopener noreferrer" class="pill-btn pill-acid pill-sm">
+                <span class="pill-label">Repository</span>
+                <span class="pill-icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </span>
               </a>
-              <button type="button" class="btn-tactical btn-ghost copy-btn" data-copy="https://github.com/Suzuya4w/suzu-save-editor">
-                COPY URL
+              <button type="button" class="pill-btn pill-subtle pill-sm copy-btn" data-copy="https://github.com/Suzuya4w/suzu-save-editor">
+                Copy URL
               </button>
             </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- SECTION 02: ENGINEERING DIRECTIVES & DESIGN SPECS -->
-      <section id="specs" class="section-block" aria-labelledby="specs-heading">
-        <div class="section-header grid-band">
-          <div class="cell sh-left">
-            <span class="mono-tag">[ SECTION 02 ]</span>
-            <h2 id="specs-heading" class="section-title">ENGINEERING PRINCIPLES</h2>
           </div>
-          <div class="cell sh-right">
-            <span class="mono-muted">DIRECTIVE // PERSONAL UTILITY OVER COMMERCIAL NOISE</span>
-          </div>
-        </div>
+        </article>
+      </div>
+    </section>
 
-        <div class="principles-grid grid-band">
-          <div class="cell principle-cell">
+    <!-- SECTION 02: CRAFT PRINCIPLES (ASYMMETRICAL BENTO TRIO) -->
+    <section id="principles" class="content-section" aria-labelledby="principles-heading">
+      <div class="section-head reveal-item">
+        <span class="eyebrow-pill">02 · DESIGN PHILOSOPHY</span>
+        <div class="section-head-row">
+          <h2 id="principles-heading" class="section-title">BUILT FOR CRAFT</h2>
+          <p class="section-sub">Personal utility software without commercial noise, ads, or bloated dependencies.</p>
+        </div>
+      </div>
+
+      <div class="bento-principles">
+        <div class="bezel-shell bento-span-5 reveal-item">
+          <div class="bezel-core principle-core">
             <span class="principle-num">01</span>
-            <h3 class="principle-title">ZERO BLOAT &amp; OFFLINE-FIRST</h3>
+            <h3 class="principle-title">Zero Bloat &amp; Offline-First</h3>
             <p class="principle-text">
-              Tools built directly on native primitives, minimal dependencies, and predictable local storage without mandatory cloud accounts or telemetry trackers.
+              Engineered on native OS primitives, lean local storage, and deterministic recovery flows — no mandatory cloud accounts or hidden analytics.
             </p>
           </div>
-          <div class="cell principle-cell">
+        </div>
+
+        <div class="bezel-shell bento-span-4 reveal-item">
+          <div class="bezel-core principle-core">
             <span class="principle-num">02</span>
-            <h3 class="principle-title">BUILT FOR PERSONAL CRAFT</h3>
+            <h3 class="principle-title">Everyday Personal Utility</h3>
             <p class="principle-text">
-              Every module exists to solve a concrete daily need — from lossless media recovery and Motion Photo encoding to clean RPG/VN save state manipulation.
+              Every project solves a real itch — from lossless media players and Motion Photos to precise RPG and Visual Novel save state tools.
             </p>
           </div>
-          <div class="cell principle-cell">
+        </div>
+
+        <div class="bezel-shell bento-span-3 reveal-item">
+          <div class="bezel-core principle-core">
             <span class="principle-num">03</span>
-            <h3 class="principle-title">OPEN SOURCE TRANSPARENCY</h3>
+            <h3 class="principle-title">Open Source</h3>
             <p class="principle-text">
-              Published directly on GitHub with reproducible builds, SHA-256 verification, and clean modular architecture ready for inspection or self-compilation.
+              Transparent codebases on GitHub with verifiable SHA-256 releases ready to inspect or build from source.
             </p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- SECTION 03: LIVE GITHUB REPOSITORY TELEMETRY TABLE -->
-      <section id="repos" class="section-block" aria-labelledby="repos-heading">
-        <div class="section-header grid-band">
-          <div class="cell sh-left">
-            <span class="mono-tag">[ SECTION 03 ]</span>
-            <h2 id="repos-heading" class="section-title">GITHUB TELEMETRY LOG</h2>
-          </div>
-          <div class="cell sh-right">
-            <output id="github-sync-status" class="mono-tag">[ SYNCING API.GITHUB.COM/USERS/SUZUYA4W ]</output>
-          </div>
+    <!-- SECTION 03: LIVE GITHUB ARCHIVE TABLE -->
+    <section id="telemetry" class="content-section" aria-labelledby="telemetry-heading">
+      <div class="section-head reveal-item">
+        <span class="eyebrow-pill">03 · REPOSITORY ARCHIVE</span>
+        <div class="section-head-row">
+          <h2 id="telemetry-heading" class="section-title">GITHUB TELEMETRY</h2>
+          <output id="github-sync-status" class="eyebrow-pill">SYNCING GITHUB API…</output>
         </div>
+      </div>
 
-        <div class="repo-table-wrap grid-band">
-          <div class="cell repo-table-cell">
+      <div class="bezel-shell reveal-item">
+        <div class="bezel-core table-core">
+          <div class="table-scroll">
             <table class="telemetry-table">
               <thead>
                 <tr>
-                  <th scope="col">ID</th>
-                  <th scope="col">REPOSITORY</th>
-                  <th scope="col">LANGUAGE</th>
-                  <th scope="col">STARS</th>
-                  <th scope="col">UPDATED</th>
-                  <th scope="col">LINK</th>
+                  <th scope="col">#</th>
+                  <th scope="col">Repository</th>
+                  <th scope="col">Language</th>
+                  <th scope="col">Stars</th>
+                  <th scope="col">Updated</th>
+                  <th scope="col"></th>
                 </tr>
               </thead>
               <tbody id="repo-table-body">
-                <!-- Static SEO-friendly rows replaced/enriched by live GitHub API -->
                 <tr>
-                  <td>01</td>
+                  <td class="mono-dim">01</td>
                   <td>
-                    <strong>SuzuDownloader</strong>
-                    <div class="table-sub">Android media downloader, universal player &amp; smart music hub</div>
+                    <div class="repo-title-cell">SuzuDownloader</div>
+                    <div class="repo-sub-cell">Android media downloader, universal player &amp; smart music hub</div>
                   </td>
-                  <td>KOTLIN</td>
-                  <td>--</td>
-                  <td>ACTIVE</td>
-                  <td><a href="https://github.com/Suzuya4w/SuzuDownloader" target="_blank" rel="noopener noreferrer" class="table-link">OPEN &nearr;</a></td>
+                  <td><span class="lang-pill">Kotlin</span></td>
+                  <td class="mono-dim">--</td>
+                  <td class="mono-dim">Active</td>
+                  <td class="td-right"><a href="https://github.com/Suzuya4w/SuzuDownloader" target="_blank" rel="noopener noreferrer" class="row-link">Open &nearr;</a></td>
                 </tr>
                 <tr>
-                  <td>02</td>
+                  <td class="mono-dim">02</td>
                   <td>
-                    <strong>suzu-save-editor</strong>
-                    <div class="table-sub">Save editor for RPG &amp; Visual Novel high-level language games</div>
+                    <div class="repo-title-cell">suzu-save-editor</div>
+                    <div class="repo-sub-cell">Save editor for RPG &amp; Visual Novel high-level language games</div>
                   </td>
-                  <td>CODE</td>
-                  <td>--</td>
-                  <td>ACTIVE</td>
-                  <td><a href="https://github.com/Suzuya4w/suzu-save-editor" target="_blank" rel="noopener noreferrer" class="table-link">OPEN &nearr;</a></td>
+                  <td><span class="lang-pill">Code</span></td>
+                  <td class="mono-dim">--</td>
+                  <td class="mono-dim">Active</td>
+                  <td class="td-right"><a href="https://github.com/Suzuya4w/suzu-save-editor" target="_blank" rel="noopener noreferrer" class="row-link">Open &nearr;</a></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
     <!-- FOOTER -->
-    <footer class="footer-band grid-band">
-      <div class="cell footer-left">
-        <span class="mono-tag">SUZUYA4W // PERSONAL ENGINEERING ARCHIVE</span>
-        <span class="mono-muted">HOSTED ON GITHUB PAGES // ZERO EXTERNAL FRAMEWORKS</span>
+    <footer class="site-footer reveal-item">
+      <div class="footer-left">
+        <span class="brand-wordmark">SUZUYA4W</span>
+        <span class="mono-meta">Personal Archive · Hosted on GitHub Pages</span>
       </div>
-      <div class="cell footer-right">
-        <a href="https://github.com/Suzuya4w" target="_blank" rel="noopener noreferrer" class="footer-link">GITHUB.COM/SUZUYA4W &nearr;</a>
-        <span class="divider-slash">///</span>
-        <button id="footer-cmd-btn" type="button" class="footer-link-btn">PRESS <kbd>CTRL+K</kbd> FOR COMMANDS</button>
+      <div class="footer-right">
+        <a href="https://github.com/Suzuya4w" target="_blank" rel="noopener noreferrer" class="footer-link">github.com/Suzuya4w &nearr;</a>
+        <button id="footer-cmd-btn" type="button" class="footer-link-btn">Command Menu <kbd>Ctrl+K</kbd></button>
       </div>
     </footer>
-  </div>
+  </main>
 
   <!-- =========================================================
        COMMAND PALETTE MODAL (CTRL+K)
        ========================================================= -->
   <div id="cmd-modal" class="cmd-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-title">
     <div class="cmd-backdrop" data-close-cmd></div>
-    <div class="cmd-panel">
-      <div class="cmd-header">
-        <span id="cmd-title" class="mono-tag">[ COMMAND PALETTE // TERMINAL ]</span>
-        <button type="button" class="btn-tactical btn-compact btn-ghost" data-close-cmd>CLOSE <kbd>ESC</kbd></button>
-      </div>
-      <div class="cmd-input-wrap">
-        <span class="cmd-prompt">&gt;_</span>
-        <input id="cmd-input" type="text" class="cmd-input" placeholder="TYPE COMMAND OR FILTER (E.G. DOWNLOADER, SAVE, TORUS, REBOOT)..." autocomplete="off" />
-      </div>
-      <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
-      <div class="cmd-footer">
-        <span class="mono-muted"><kbd>&uarr;</kbd> <kbd>&darr;</kbd> NAVIGATE</span>
-        <span class="mono-muted"><kbd>ENTER</kbd> EXECUTE</span>
-        <span class="mono-muted"><kbd>ESC</kbd> ABORT</span>
+    <div class="bezel-shell cmd-shell">
+      <div class="bezel-core cmd-core">
+        <div class="cmd-header">
+          <span id="cmd-title" class="eyebrow-pill">COMMAND PALETTE</span>
+          <button type="button" class="pill-btn pill-subtle pill-xs" data-close-cmd>Close <kbd>ESC</kbd></button>
+        </div>
+        <div class="cmd-input-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="cmd-search-icon" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input id="cmd-input" type="text" class="cmd-input" placeholder="Search commands, repos, or 3D models…" autocomplete="off" />
+        </div>
+        <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
+        <div class="cmd-footer">
+          <span class="mono-meta"><kbd>&uarr;</kbd> <kbd>&darr;</kbd> Navigate</span>
+          <span class="mono-meta"><kbd>Enter</kbd> Run</span>
+          <span class="mono-meta"><kbd>Esc</kbd> Close</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
+  <!-- FLOATING PILL TOAST -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js" defer></script>
