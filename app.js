@@ -32,8 +32,6 @@
   const bootPercent = $("#boot-percent");
   const bootBarFill = $("#boot-bar-fill");
   const bootSkipBtn = $("#boot-skip-btn");
-  const heroTitle = $(".hero-title");
-  const navBrandWordmark = $(".island-brand .brand-wordmark");
 
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -50,11 +48,6 @@
     );
   }
 
-  function triggerHeroArrivalFlicker() {
-    triggerTextFlicker(heroTitle);
-    triggerTextFlicker(navBrandWordmark);
-  }
-
   let bootRaf = null;
   let bootFinishTimer = null;
 
@@ -69,12 +62,10 @@
     if (immediate) {
       bootScreen.classList.add("is-hidden");
       bootScreen.classList.remove("is-opening");
-      triggerHeroArrivalFlicker();
       return;
     }
 
     bootScreen.classList.add("is-opening");
-    setTimeout(() => triggerHeroArrivalFlicker(), 220);
     bootFinishTimer = setTimeout(() => {
       bootScreen.classList.add("is-hidden");
       bootScreen.classList.remove("is-opening");
@@ -137,30 +128,27 @@
   $("#replay-boot-btn")?.addEventListener("click", () => runBootSequence(true));
 
   /* ========================================================================
-     2. SCROLL-BACK-TO-TOP FLICKER + INTERSECTION OBSERVER REVEALS
+     2. SCROLL REVEALS + BRIEF FLICKER ON SECTION TITLES WHEN SCROLLED INTO VIEW
      ======================================================================== */
-  const topSentinel = $("#top-sentinel");
-  if (topSentinel && "IntersectionObserver" in window && !reducedMotionQuery.matches) {
-    let hasLeftTop = false;
-    let lastTopFlickerMs = 0;
-
-    const topObserver = new IntersectionObserver(
+  const sectionTitles = $$(".section-title");
+  if (sectionTitles.length > 0 && "IntersectionObserver" in window && !reducedMotionQuery.matches) {
+    const lastFlickerByEl = new WeakMap();
+    const titleObserver = new IntersectionObserver(
       (entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        if (!entry.isIntersecting) {
-          hasLeftTop = true;
-        } else if (hasLeftTop) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
           const now = performance.now();
-          if (now - lastTopFlickerMs > 1200) {
-            lastTopFlickerMs = now;
-            triggerHeroArrivalFlicker();
+          const last = lastFlickerByEl.get(el) || 0;
+          if (now - last > 900) {
+            lastFlickerByEl.set(el, now);
+            setTimeout(() => triggerTextFlicker(el), 160);
           }
-        }
+        });
       },
-      { threshold: 0 }
+      { threshold: 0.35 }
     );
-    topObserver.observe(topSentinel);
+    sectionTitles.forEach((el) => titleObserver.observe(el));
   }
 
   const revealItems = $$(".reveal-item");
