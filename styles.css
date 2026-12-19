@@ -202,37 +202,78 @@ kbd {
 }
 
 .boot-wordmark {
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 9.5vw, 6.4rem);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-  color: var(--fg-primary);
   display: inline-flex;
-  overflow: hidden;
-  padding: 6px 4px;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0px, 0.25vw, 3px);
+  padding: 8px 4px;
 }
 
-.boot-char {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(105%);
-  animation: bootCharRise 0.62s var(--ease-spring) forwards;
-  animation-delay: calc(var(--i) * 42ms);
+.boot-letter-svg {
+  height: clamp(2.8rem, 10vw, 6.4rem);
+  width: auto;
+  overflow: visible;
 }
 
-.boot-char-acid {
-  color: var(--acid);
+.boot-outline-text {
+  font-family: var(--font-display);
+  font-size: 74px;
+  fill: rgba(242, 243, 238, 0);
+  stroke: #F2F3EE;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  paint-order: stroke fill;
+  animation:
+    outlineDraw 0.72s var(--ease-spring) forwards,
+    outlineSettleWhite 0.42s var(--ease-fluid) forwards;
+  animation-delay:
+    calc(var(--i) * 70ms),
+    calc(var(--i) * 70ms + 520ms);
 }
 
-@keyframes bootCharRise {
+.boot-letter-svg.is-acid .boot-outline-text {
+  fill: rgba(198, 255, 0, 0);
+  stroke: var(--acid);
+  animation:
+    outlineDraw 0.72s var(--ease-spring) forwards,
+    outlineSettleAcid 0.42s var(--ease-fluid) forwards;
+  animation-delay:
+    calc(var(--i) * 70ms),
+    calc(var(--i) * 70ms + 520ms);
+}
+
+@keyframes outlineDraw {
   0% {
-    opacity: 0;
-    transform: translateY(105%);
+    stroke-dashoffset: 340;
+    opacity: 0.2;
+  }
+  18% {
+    opacity: 1;
   }
   100% {
+    stroke-dashoffset: 0;
     opacity: 1;
-    transform: translateY(0);
+  }
+}
+
+@keyframes outlineSettleWhite {
+  0% {
+    fill: rgba(242, 243, 238, 0);
+  }
+  100% {
+    fill: rgba(242, 243, 238, 0.14);
+  }
+}
+
+@keyframes outlineSettleAcid {
+  0% {
+    fill: rgba(198, 255, 0, 0);
+  }
+  100% {
+    fill: rgba(198, 255, 0, 0.22);
   }
 }
 
@@ -613,19 +654,86 @@ kbd {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(3.3rem, 7.2vw, 6.2rem);
-  line-height: 0.9;
+  line-height: 0.92;
   letter-spacing: -0.04em;
   text-transform: uppercase;
   display: flex;
   flex-direction: column;
 }
 
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding: 2px 0;
+}
+
+.hero-line {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform 0.9s var(--ease-spring), opacity 0.75s var(--ease-fluid);
+}
+
+.hero-title.is-entered .hero-line {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.hero-title.is-entered .hero-line-mask:nth-child(2) .hero-line {
+  transition-delay: 110ms;
+}
+
+.hero-line-primary {
+  background: linear-gradient(
+    110deg,
+    #F2F3EE 0%,
+    #F2F3EE 42%,
+    #FFFFFF 50%,
+    #D9FF5A 53%,
+    #F2F3EE 60%,
+    #F2F3EE 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroSheen 8s var(--ease-fluid) infinite;
+}
+
+@keyframes heroSheen {
+  0%, 72% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
 .hero-title-dim {
-  color: rgba(242, 243, 238, 0.36);
+  color: rgba(242, 243, 238, 0.34);
+  -webkit-text-stroke: 1px rgba(242, 243, 238, 0.14);
+  transition: color 0.5s var(--ease-fluid), -webkit-text-stroke-color 0.5s var(--ease-fluid);
+}
+
+.hero-title:hover .hero-title-dim {
+  color: rgba(242, 243, 238, 0.58);
+  -webkit-text-stroke-color: rgba(198, 255, 0, 0.32);
 }
 
 .acid-dot {
   color: var(--acid);
+  -webkit-text-stroke: 0;
+  animation: dotBreathe 4.2s ease-in-out infinite;
+}
+
+@keyframes dotBreathe {
+  0%, 100% {
+    text-shadow: 0 0 0 rgba(198, 255, 0, 0);
+  }
+  50% {
+    text-shadow: 0 0 18px rgba(198, 255, 0, 0.45);
+  }
 }
 
 .hero-lead {
@@ -828,13 +936,66 @@ kbd {
   gap: 20px;
 }
 
+.bento-span-12 { grid-column: span 12; }
 .bento-span-7 { grid-column: span 7; }
+.bento-span-6 { grid-column: span 6; }
 .bento-span-5 { grid-column: span 5; }
 .bento-span-4 { grid-column: span 4; }
 .bento-span-3 { grid-column: span 3; }
 
+/* True Multi-Layer 3D Hardware Slab Cards */
 .tilt-card {
   transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color 0.35s var(--ease-fluid), transform 0.55s var(--ease-spring);
+}
+
+.tilt-card.is-tilting {
+  transition: border-color 0.25s var(--ease-fluid);
+}
+
+.tilt-card .project-core {
+  transform-style: preserve-3d;
+  transform: translateZ(6px);
+  overflow: visible;
+}
+
+.tilt-card .project-core::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-inner);
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.08),
+    rgba(198, 255, 0, 0.05) 35%,
+    transparent 65%
+  );
+  transition: opacity 0.35s var(--ease-fluid);
+}
+
+.tilt-card:hover .project-core::before {
+  opacity: 1;
+}
+
+.tilt-card:hover {
+  border-color: rgba(198, 255, 0, 0.28);
+}
+
+.tilt-card .card-top,
+.tilt-card .spec-grid,
+.tilt-card .tag-cloud {
+  transform: translateZ(14px);
+}
+
+.tilt-card .card-title-group {
+  transform: translateZ(26px);
+}
+
+.tilt-card .card-actions {
+  transform: translateZ(22px);
 }
 
 .project-core {
@@ -851,11 +1012,12 @@ kbd {
 .card-spotlight {
   position: absolute;
   inset: 0;
+  border-radius: var(--radius-inner);
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(198, 255, 0, 0.08),
+    rgba(198, 255, 0, 0.09),
     transparent 65%
   );
   transition: opacity 0.4s var(--ease-fluid);
@@ -1307,7 +1469,9 @@ kbd {
   .viewport-shell {
     height: 440px;
   }
+  .bento-span-12,
   .bento-span-7,
+  .bento-span-6,
   .bento-span-5,
   .bento-span-4,
   .bento-span-3 {
@@ -1345,9 +1509,25 @@ kbd {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .boot-char {
-    opacity: 1;
+  .boot-outline-text {
+    stroke-dashoffset: 0;
+    fill: rgba(242, 243, 238, 0.14);
+    animation: none;
+  }
+  .boot-letter-svg.is-acid .boot-outline-text {
+    fill: rgba(198, 255, 0, 0.22);
+  }
+  .hero-line {
     transform: none;
+    opacity: 1;
+    animation: none;
+  }
+  .hero-line-primary {
+    background: none;
+    color: var(--fg-primary);
+    animation: none;
+  }
+  .acid-dot {
     animation: none;
   }
   .is-flickering {

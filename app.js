@@ -2,9 +2,9 @@
   "use strict";
 
   const GITHUB_USER = "Suzuya4w";
-  const CACHE_KEY = "suzu_gh_telemetry_v2";
+  const CACHE_KEY = "suzu_gh_telemetry_v3";
   const CACHE_TTL_MS = 5 * 60 * 1000;
-  const BOOT_SEEN_KEY = "suzu_boot_seen_v3";
+  const BOOT_SEEN_KEY = "suzu_boot_seen_v4";
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -32,13 +32,18 @@
   const bootPercent = $("#boot-percent");
   const bootBarFill = $("#boot-bar-fill");
   const bootSkipBtn = $("#boot-skip-btn");
+  const heroTitleEl = $("#hero-title");
 
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function revealHeroTitle() {
+    if (!heroTitleEl) return;
+    heroTitleEl.classList.add("is-entered");
+  }
 
   function triggerTextFlicker(el) {
     if (!el || reducedMotionQuery.matches) return;
     el.classList.remove("is-flickering");
-    // Force reflow so rapid re-triggers restart cleanly
     void el.offsetWidth;
     el.classList.add("is-flickering");
     el.addEventListener(
@@ -62,10 +67,12 @@
     if (immediate) {
       bootScreen.classList.add("is-hidden");
       bootScreen.classList.remove("is-opening");
+      revealHeroTitle();
       return;
     }
 
     bootScreen.classList.add("is-opening");
+    setTimeout(() => revealHeroTitle(), 180);
     bootFinishTimer = setTimeout(() => {
       bootScreen.classList.add("is-hidden");
       bootScreen.classList.remove("is-opening");
@@ -73,9 +80,9 @@
   }
 
   function resetBootChars() {
-    $$(".boot-char").forEach((ch) => {
+    $$(".boot-outline-text").forEach((ch) => {
       ch.style.animation = "none";
-      void ch.offsetWidth;
+      void ch.getBoundingClientRect();
       ch.style.animation = "";
     });
   }
@@ -94,22 +101,23 @@
 
     cancelAnimationFrame(bootRaf);
     clearTimeout(bootFinishTimer);
+    if (heroTitleEl) heroTitleEl.classList.remove("is-entered");
     bootScreen.classList.remove("is-hidden", "is-opening");
     resetBootChars();
 
-    const durationMs = 1150;
+    const durationMs = 1450;
     const startTime = performance.now();
     let didBootFlicker = false;
 
     function tick(now) {
       const t = Math.min(1, (now - startTime) / durationMs);
-      const eased = 1 - Math.pow(1 - t, 3);
+      const eased = 1 - Math.pow(1 - t, 2.4);
       const pct = Math.min(100, Math.round(eased * 100));
 
       if (bootPercent) bootPercent.textContent = `${String(pct).padStart(3, "0")}%`;
       if (bootBarFill) bootBarFill.style.width = `${pct}%`;
 
-      if (!didBootFlicker && pct >= 68) {
+      if (!didBootFlicker && pct >= 82) {
         didBootFlicker = true;
         triggerTextFlicker(bootWordmark);
       }
@@ -152,13 +160,14 @@
   }
 
   const revealItems = $$(".reveal-item");
+  let revealObserver = null;
   if ("IntersectionObserver" in window && !reducedMotionQuery.matches) {
-    const observer = new IntersectionObserver(
+    revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
           }
         });
       },
@@ -166,7 +175,7 @@
     );
     revealItems.forEach((el, idx) => {
       el.style.transitionDelay = `${Math.min(idx * 55, 220)}ms`;
-      observer.observe(el);
+      revealObserver.observe(el);
     });
   } else {
     revealItems.forEach((el) => el.classList.add("is-visible"));
@@ -569,32 +578,192 @@
   }
 
   /* ========================================================================
-     4. SUBTLE 3D TILT + CURSOR SPOTLIGHT ON BENTO PROJECT CARDS
+     4. MULTI-LAYER 3D TILT + CURSOR SPOTLIGHT ON BENTO PROJECT CARDS
      ======================================================================== */
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    $$(".tilt-card").forEach((card) => {
-      const core = card.querySelector(".project-core");
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const relX = e.clientX - rect.left;
-        const relY = e.clientY - rect.top;
-        const x = relX / rect.width - 0.5;
-        const y = relY / rect.height - 0.5;
-        card.style.transform = `perspective(1100px) rotateY(${(x * 3.6).toFixed(2)}deg) rotateX(${(-y * 3.6).toFixed(2)}deg)`;
-        if (core) {
-          core.style.setProperty("--mx", `${relX}px`);
-          core.style.setProperty("--my", `${relY}px`);
-        }
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
+  function attach3DCardEffect(card) {
+    if (!card || card.dataset.tiltBound === "1" || reducedMotionQuery.matches) return;
+    card.dataset.tiltBound = "1";
+    const core = card.querySelector(".project-core");
+
+    card.addEventListener("pointerenter", () => {
+      card.classList.add("is-tilting");
+    });
+
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      const relY = e.clientY - rect.top;
+      const x = relX / rect.width - 0.5;
+      const y = relY / rect.height - 0.5;
+      const rotY = (x * 13).toFixed(2);
+      const rotX = (-y * 11).toFixed(2);
+      card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.012, 1.012, 1.012)`;
+      if (core) {
+        core.style.setProperty("--mx", `${relX}px`);
+        core.style.setProperty("--my", `${relY}px`);
+      }
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.classList.remove("is-tilting");
+      card.style.transform = "";
+    });
+  }
+
+  $$(".tilt-card").forEach(attach3DCardEffect);
+
+  function attachCopyButton(btn) {
+    if (!btn || btn.dataset.copyBound === "1") return;
+    btn.dataset.copyBound = "1";
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copy;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("COPIED URL TO CLIPBOARD");
+      } catch (_) {
+        showToast(text);
+      }
     });
   }
 
   /* ========================================================================
-     5. LIVE GITHUB API TELEMETRY (WITH 5-MIN CACHE & STATIC SEO FALLBACK)
+     5. LIVE GITHUB API TELEMETRY + AUTO-ADD NEW PUBLIC REPO BENTO CARDS
      ======================================================================== */
+  const PINNED_STATIC_REPOS = new Set([
+    "suzudownloader",
+    "suzu-save-editor",
+    `${GITHUB_USER.toLowerCase()}.github.io`,
+  ]);
+
+  function formatRepoDisplayTitle(repoName) {
+    return repoName
+      .replace(/[-_]+/g, " ")
+      .replace(/([a-z])([A-Z])/g, "$1 $2")
+      .toUpperCase();
+  }
+
+  function createArrowSvg(size = 13) {
+    return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
+  }
+
+  function buildDynamicRepoCard(repo, unitIndex, spanClass) {
+    const article = document.createElement("article");
+    article.className = `bezel-shell ${spanClass} tilt-card reveal-item dynamic-repo-card`;
+    article.dataset.repo = repo.name;
+
+    const core = document.createElement("div");
+    core.className = "bezel-core project-core";
+
+    const spotlight = document.createElement("div");
+    spotlight.className = "card-spotlight";
+    spotlight.setAttribute("aria-hidden", "true");
+    core.appendChild(spotlight);
+
+    // Top row
+    const top = document.createElement("div");
+    top.className = "card-top";
+    const unitBadge = document.createElement("span");
+    unitBadge.className = "eyebrow-pill";
+    unitBadge.textContent = `UNIT ${String(unitIndex).padStart(2, "0")} · ${(repo.language || "OPEN SOURCE").toUpperCase()}`;
+    const stars = document.createElement("span");
+    stars.className = "mono-meta";
+    stars.textContent = `★ ${repo.stargazers_count ?? 0}`;
+    top.append(unitBadge, stars);
+    core.appendChild(top);
+
+    // Title group
+    const titleGroup = document.createElement("div");
+    titleGroup.className = "card-title-group";
+    const h3 = document.createElement("h3");
+    h3.className = "project-name";
+    h3.textContent = formatRepoDisplayTitle(repo.name);
+    const slug = document.createElement("p");
+    slug.className = "project-slug";
+    slug.textContent = `github.com/${GITHUB_USER}/${repo.name}`;
+    titleGroup.append(h3, slug);
+    core.appendChild(titleGroup);
+
+    // Description
+    const desc = document.createElement("p");
+    desc.className = "project-desc";
+    desc.textContent = repo.description?.trim() || "Public engineering repository synced automatically from GitHub.";
+    core.appendChild(desc);
+
+    // Spec grid
+    const dl = document.createElement("dl");
+    dl.className = "spec-grid";
+    const specs = [
+      ["PRIMARY LANGUAGE", repo.language || "Multi-language"],
+      ["LAST UPDATE", formatDateIso(repo.pushed_at)],
+    ];
+    specs.forEach(([k, v]) => {
+      const cell = document.createElement("div");
+      cell.className = "spec-cell";
+      const dt = document.createElement("dt");
+      dt.textContent = k;
+      const dd = document.createElement("dd");
+      dd.textContent = v;
+      cell.append(dt, dd);
+      dl.appendChild(cell);
+    });
+    core.appendChild(dl);
+
+    // Topics chips (from GitHub topics if configured)
+    const topics = Array.isArray(repo.topics) && repo.topics.length > 0
+      ? repo.topics.slice(0, 5)
+      : [repo.language || "Open Source", "Auto-Synced"];
+    const ul = document.createElement("ul");
+    ul.className = "tag-cloud";
+    topics.forEach((t) => {
+      const li = document.createElement("li");
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+    core.appendChild(ul);
+
+    // Action buttons
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const repoLink = document.createElement("a");
+    repoLink.href = repo.html_url;
+    repoLink.target = "_blank";
+    repoLink.rel = "noopener noreferrer";
+    repoLink.className = "pill-btn pill-acid pill-sm";
+    repoLink.innerHTML = `<span class="pill-label">Repository</span><span class="pill-icon-circle" aria-hidden="true">${createArrowSvg(13)}</span>`;
+    actions.appendChild(repoLink);
+
+    if (repo.homepage && /^https?:\/\//i.test(repo.homepage.trim())) {
+      const demoLink = document.createElement("a");
+      demoLink.href = repo.homepage.trim();
+      demoLink.target = "_blank";
+      demoLink.rel = "noopener noreferrer";
+      demoLink.className = "pill-btn pill-glass pill-sm";
+      demoLink.innerHTML = `<span class="pill-label">Website</span><span class="pill-icon-circle" aria-hidden="true">${createArrowSvg(13)}</span>`;
+      actions.appendChild(demoLink);
+    }
+
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "pill-btn pill-subtle pill-sm copy-btn";
+    copyBtn.dataset.copy = repo.html_url;
+    copyBtn.textContent = "Copy URL";
+    attachCopyButton(copyBtn);
+    actions.appendChild(copyBtn);
+
+    core.appendChild(actions);
+    article.appendChild(core);
+    attach3DCardEffect(article);
+
+    if (revealObserver) {
+      revealObserver.observe(article);
+    } else {
+      article.classList.add("is-visible");
+    }
+    return article;
+  }
+
   function formatDateIso(isoStr) {
     if (!isoStr) return "Active";
     const d = new Date(isoStr);
@@ -629,6 +798,21 @@
         if (langEl && seRepo.language) langEl.textContent = seRepo.language;
         const updEl = $("#suzu-se-updated");
         if (updEl && seRepo.pushed_at) updEl.textContent = formatDateIso(seRepo.pushed_at);
+      }
+
+      // Auto-render Bento cards for any additional public repos on GitHub
+      const bentoContainer = $("#bento-projects");
+      if (bentoContainer) {
+        $$(".dynamic-repo-card", bentoContainer).forEach((el) => el.remove());
+        const extraRepos = repos.filter(
+          (r) => !PINNED_STATIC_REPOS.has(r.name.toLowerCase()) && !r.archived
+        );
+        extraRepos.forEach((repo, idx) => {
+          const isLoneTrailing = extraRepos.length % 2 === 1 && idx === extraRepos.length - 1;
+          const spanClass = isLoneTrailing ? "bento-span-12" : "bento-span-6";
+          const card = buildDynamicRepoCard(repo, idx + 3, spanClass);
+          bentoContainer.appendChild(card);
+        });
       }
 
       const tbody = $("#repo-table-body");
@@ -718,7 +902,7 @@
 
     try {
       const [reposRes, relRes] = await Promise.all([
-        fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=12`, {
+        fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=30`, {
           headers: { Accept: "application/vnd.github+json" },
         }),
         fetch(`https://api.github.com/repos/${GITHUB_USER}/SuzuDownloader/releases/latest`, {
@@ -747,18 +931,7 @@
   /* ========================================================================
      6. COPY URL BUTTONS
      ======================================================================== */
-  $$(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const text = btn.dataset.copy;
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("COPIED URL TO CLIPBOARD");
-      } catch (_) {
-        showToast(text);
-      }
-    });
-  });
+  $$(".copy-btn").forEach(attachCopyButton);
 
   /* ========================================================================
      7. COMMAND PALETTE (CTRL+K)
