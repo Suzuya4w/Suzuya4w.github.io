@@ -4,7 +4,7 @@
   const GITHUB_USER = "Suzuya4w";
   const CACHE_KEY = "suzu_gh_telemetry_v2";
   const CACHE_TTL_MS = 5 * 60 * 1000;
-  const BOOT_SEEN_KEY = "suzu_boot_seen_v2";
+  const BOOT_SEEN_KEY = "suzu_boot_seen_v3";
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -25,21 +25,35 @@
   }
 
   /* ========================================================================
-     1. GAME-STUDIO CINEMATIC PRELOADER
+     1. MINIMALIST SUZUYA4W SIGNATURE PRELOADER + BRIEF TEXT FLICKER
      ======================================================================== */
   const bootScreen = $("#boot-screen");
+  const bootWordmark = $("#boot-wordmark");
   const bootPercent = $("#boot-percent");
   const bootBarFill = $("#boot-bar-fill");
-  const bootLog = $("#boot-log");
   const bootSkipBtn = $("#boot-skip-btn");
+  const heroTitle = $(".hero-title");
+  const navBrandWordmark = $(".island-brand .brand-wordmark");
 
-  const BOOT_STEPS = [
-    { at: 10, text: "Mounting workspace environment…" },
-    { at: 36, text: "Initializing 3D wireframe viewport…" },
-    { at: 64, text: "Calibrating cursor inertia & parallax…" },
-    { at: 86, text: "Syncing GitHub archive telemetry…" },
-    { at: 100, text: "Ready." },
-  ];
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function triggerTextFlicker(el) {
+    if (!el || reducedMotionQuery.matches) return;
+    el.classList.remove("is-flickering");
+    // Force reflow so rapid re-triggers restart cleanly
+    void el.offsetWidth;
+    el.classList.add("is-flickering");
+    el.addEventListener(
+      "animationend",
+      () => el.classList.remove("is-flickering"),
+      { once: true }
+    );
+  }
+
+  function triggerHeroArrivalFlicker() {
+    triggerTextFlicker(heroTitle);
+    triggerTextFlicker(navBrandWordmark);
+  }
 
   let bootRaf = null;
   let bootFinishTimer = null;
@@ -55,25 +69,34 @@
     if (immediate) {
       bootScreen.classList.add("is-hidden");
       bootScreen.classList.remove("is-opening");
+      triggerHeroArrivalFlicker();
       return;
     }
 
     bootScreen.classList.add("is-opening");
+    setTimeout(() => triggerHeroArrivalFlicker(), 220);
     bootFinishTimer = setTimeout(() => {
       bootScreen.classList.add("is-hidden");
       bootScreen.classList.remove("is-opening");
-    }, 620);
+    }, 640);
+  }
+
+  function resetBootChars() {
+    $$(".boot-char").forEach((ch) => {
+      ch.style.animation = "none";
+      void ch.offsetWidth;
+      ch.style.animation = "";
+    });
   }
 
   function runBootSequence(force = false) {
     if (!bootScreen) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let alreadySeen = false;
     try {
       alreadySeen = sessionStorage.getItem(BOOT_SEEN_KEY) === "1";
     } catch (_) {}
 
-    if (!force && (alreadySeen || reducedMotion)) {
+    if (!force && (alreadySeen || reducedMotionQuery.matches)) {
       finishBoot(true);
       return;
     }
@@ -81,10 +104,11 @@
     cancelAnimationFrame(bootRaf);
     clearTimeout(bootFinishTimer);
     bootScreen.classList.remove("is-hidden", "is-opening");
+    resetBootChars();
 
     const durationMs = 1150;
     const startTime = performance.now();
-    let lastStepIdx = -1;
+    let didBootFlicker = false;
 
     function tick(now) {
       const t = Math.min(1, (now - startTime) / durationMs);
@@ -94,20 +118,15 @@
       if (bootPercent) bootPercent.textContent = `${String(pct).padStart(3, "0")}%`;
       if (bootBarFill) bootBarFill.style.width = `${pct}%`;
 
-      for (let i = BOOT_STEPS.length - 1; i >= 0; i--) {
-        if (pct >= BOOT_STEPS[i].at && i > lastStepIdx) {
-          lastStepIdx = i;
-          if (bootLog) {
-            bootLog.innerHTML = `<samp>${BOOT_STEPS[i].text}</samp>`;
-          }
-          break;
-        }
+      if (!didBootFlicker && pct >= 68) {
+        didBootFlicker = true;
+        triggerTextFlicker(bootWordmark);
       }
 
       if (t < 1) {
         bootRaf = requestAnimationFrame(tick);
       } else {
-        bootFinishTimer = setTimeout(() => finishBoot(false), 160);
+        bootFinishTimer = setTimeout(() => finishBoot(false), 180);
       }
     }
 
@@ -118,10 +137,34 @@
   $("#replay-boot-btn")?.addEventListener("click", () => runBootSequence(true));
 
   /* ========================================================================
-     2. SCROLL REVEALS VIA INTERSECTION OBSERVER (ZERO SCROLL LISTENER)
+     2. SCROLL-BACK-TO-TOP FLICKER + INTERSECTION OBSERVER REVEALS
      ======================================================================== */
+  const topSentinel = $("#top-sentinel");
+  if (topSentinel && "IntersectionObserver" in window && !reducedMotionQuery.matches) {
+    let hasLeftTop = false;
+    let lastTopFlickerMs = 0;
+
+    const topObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (!entry.isIntersecting) {
+          hasLeftTop = true;
+        } else if (hasLeftTop) {
+          const now = performance.now();
+          if (now - lastTopFlickerMs > 1200) {
+            lastTopFlickerMs = now;
+            triggerHeroArrivalFlicker();
+          }
+        }
+      },
+      { threshold: 0 }
+    );
+    topObserver.observe(topSentinel);
+  }
+
   const revealItems = $$(".reveal-item");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if ("IntersectionObserver" in window && !reducedMotionQuery.matches) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

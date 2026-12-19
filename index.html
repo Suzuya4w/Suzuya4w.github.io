@@ -71,51 +71,27 @@
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- =========================================================
-       GAME-STUDIO CINEMATIC PRELOADER
+       MINIMALIST SIGNATURE PRELOADER (SUZUYA4W TEXT ANIMATION)
        ========================================================= -->
   <div id="boot-screen" class="boot-screen" role="status" aria-live="polite" aria-label="Loading Suzuya4w Archive">
     <div class="boot-backdrop"></div>
 
-    <div class="bezel-shell boot-shell">
-      <div class="bezel-core boot-core">
-        <div class="boot-top">
-          <span class="eyebrow-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            SUZUYA4W // INITIALIZING
-          </span>
-          <span class="mono-meta">BUILD 2026.12</span>
-        </div>
+    <div class="boot-stage-minimal">
+      <div id="boot-wordmark" class="boot-wordmark" aria-label="suzuya4w">
+        <span class="boot-char" style="--i:0">S</span><span class="boot-char" style="--i:1">U</span><span class="boot-char" style="--i:2">Z</span><span class="boot-char" style="--i:3">U</span><span class="boot-char" style="--i:4">Y</span><span class="boot-char" style="--i:5">A</span><span class="boot-char boot-char-acid" style="--i:6">4</span><span class="boot-char boot-char-acid" style="--i:7">W</span>
+      </div>
 
-        <div class="boot-stage">
-          <div class="boot-emblem" aria-hidden="true">
-            <svg viewBox="0 0 120 120" class="boot-svg">
-              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 5" />
-              <polygon points="60,12 108,60 60,108 12,60" fill="none" stroke="#C6FF00" stroke-width="1.5" class="boot-diamond" />
-              <circle cx="60" cy="60" r="18" fill="none" stroke="rgba(198,255,0,0.45)" stroke-width="1" />
-              <circle cx="60" cy="60" r="4.5" fill="#C6FF00" />
-            </svg>
-          </div>
-
-          <div class="boot-readout">
-            <output id="boot-percent" class="boot-percent">000%</output>
-            <span class="mono-meta">CALIBRATING 3D VIEWPORT</span>
-          </div>
-        </div>
-
-        <div class="boot-progress-track" aria-hidden="true">
+      <div class="boot-hairline-wrap" aria-hidden="true">
+        <div class="boot-progress-track">
           <div id="boot-bar-fill" class="boot-progress-fill"></div>
         </div>
-
-        <div class="boot-bottom">
-          <div id="boot-log" class="boot-log">
-            <samp>Standing by…</samp>
-          </div>
-          <button id="boot-skip-btn" type="button" class="pill-btn pill-subtle pill-sm">
-            Skip <kbd>ESC</kbd>
-          </button>
-        </div>
+        <output id="boot-percent" class="boot-percent-mini">000%</output>
       </div>
     </div>
+
+    <button id="boot-skip-btn" type="button" class="pill-btn pill-subtle pill-xs boot-skip-floating">
+      Skip <kbd>ESC</kbd>
+    </button>
   </div>
 
   <!-- =========================================================
@@ -153,6 +129,7 @@
        MAIN CONTENT CONTAINER
        ========================================================= -->
   <main id="top" class="page-wrap">
+    <div id="top-sentinel" class="top-sentinel" aria-hidden="true"></div>
 
     <!-- HERO: EDITORIAL SPLIT + INTERACTIVE 3D DOUBLE-BEZEL VIEWPORT -->
     <section class="hero-section" aria-label="Hero">
